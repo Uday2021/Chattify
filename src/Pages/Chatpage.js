@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Box, Flex } from '@chakra-ui/react';
 import axios from 'axios';
+import SideNav from '../components/SideNav/SideNav';
+
 axios.defaults.baseURL = 'http://localhost:3006/api';
 
 const Chatpage = () => {
@@ -15,11 +18,16 @@ const Chatpage = () => {
   }, []);
 
   return (
-    <div>
-      {chats.map((chat) => (
-        <div key={chat._id}>{chat.chatName}</div>
-      ))}
-    </div>
+    <Flex>
+      <SideNav />
+      <Box flex={1} p={4}>
+        {chats.map((chat) => (
+          <Box key={chat._id} py={2}>
+            {chat.chatName}
+          </Box>
+        ))}
+      </Box>
+    </Flex>
   );
 };
 
